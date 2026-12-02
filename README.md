@@ -40,8 +40,10 @@ The first run takes about 2 minutes (building the images and downloading the dat
 If port 5432 or 8501 is already used on your laptop (for example by a local PostgreSQL), stop that program or change the left number in `ports:` in `docker-compose.yml`.
 
 ## Data
-**Source:** ISTAT – *Incidenti stradali con lesioni a persone*, public-use microdata files (mIcro.STAT), years **2020–2024**.
-https://www.istat.it/microdati/incidenti-stradali-con-lesioni-a-persone/
+**Source:** ISTAT – *Rilevazione degli incidenti stradali con lesioni a persone: microdati ad uso pubblico*, years **2020–2024** (ISTAT publishes 2010–2024).
+https://www.istat.it/microdati/rilevazione-degli-incidenti-stradali-con-lesioni-a-persone-3/
+
+**Licence:** [Creative Commons Attribution 4.0 (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/). This is the default licence for all ISTAT website content ([Note legali](https://www.istat.it/note-legali/)). Public-use files are free to download without registration.
 
 - One row per road accident with injuries in **all of Italy**: **775,951 accidents** over 5 years.
 - One zip per year, **~38 MB in total**. They are free to download without logging in, so the loader fetches them by itself (`loader/load_data.py`) and keeps them in `./data/raw`. The data is not in the repository (`data/` is in `.gitignore`).
