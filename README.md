@@ -250,3 +250,4 @@ What we see:
 - **Aruzhan Rakhmzhan:** Repository setup, data loader (`loader/`: download of the ISTAT files, cleaning, stratified 25/50/100% sampling, loading with `COPY`), README Data and Architecture sections, architecture diagram (`docs/architecture.png`), slides coordination.
 - **Sofia De Santis:** Database schema (`schema.sql`), lookup tables (`lookups.sql`), query indexing, and query latency & disk-size benchmarks.
 - **Chiara Rossi:** Docker Compose setup (`docker-compose.yml`, `.env.example`, healthcheck and startup order), How to run section, benchmark script (`measure/benchmark.py`) and load-time, memory and scalability measurements (25/50/100%, with and without indexes), fix of the Q3 crash and chart values (Decimal), reviews and merges of teammates' PRs.
+- **Artem Shelygin:** Q2 severity and Q3 geographic SQL queries (`Q2_*`, `Q3_*` in `app/queries.py`), Tabs 2 and 3 dashboard visualizations and metrics (`app/dashboard.py`).
