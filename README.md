@@ -128,17 +128,33 @@ cannot be analysed.
 
 ### Q2 · Are accidents more serious in the rain, at night, or on certain road types?
 
-Using official ISTAT severity indices across Lazio (`Mortality Index = deaths / accidents × 100`, `Injury Index = injured / accidents × 100`):
+Using official ISTAT severity indices (`Mortality Index = deaths / accidents × 100`, `Injury Index = injured / accidents × 100`) for Rome city (`058/091`):
 
-- **Lighting (Night vs. Day):** Nighttime accidents (`20:00–05:59`) have a substantially higher mortality index than daytime accidents (`06:00–19:59`), even though total accident volume is lower at night.
-- **Road surface & weather:** Low-frequency adverse conditions (such as fog, wet, or slippery surfaces) exhibit distinct severity profiles compared to clear/dry conditions, though clear weather accounts for the vast majority of total accidents.
+| Factor | 2024 | All years (2020–2024) |
+| --- | --- | --- |
+| **Night (`20:00–05:59`)** | **0.98%** mortality (2,768 accidents) | **1.30%** mortality (12,340 accidents) |
+| **Day (`06:00–19:59`)** | **0.54%** mortality (10,578 accidents) | **0.80%** mortality (44,968 accidents) |
+| **Highest-mortality weather** | **Other / Unknown** (~2.7%), followed by **Clear** (~1.0%) | **Fog** (~2.5%), followed by **Other / Unknown** (~1.2%) |
+| **Rain vs. Clear** | **Rain** (~0.6%) is lower than **Clear** (~1.0%) | **Rain** (~1.0%) is slightly lower than **Clear** (~1.1%) |
+| **Highest-mortality surface** | **Dry** (~1.0%), followed by **Wet** (~0.6%) | **Icy** (~4.8%), followed by **Dry** (~1.1%) and **Wet** (~1.0%) |
+
+- **Night vs. day:** Across 2020–2024, nighttime accidents account for only **21.5%** of accidents with a known hour (12,340 vs. 44,968), yet their mortality index is **1.6× higher** than during the day (**1.30%** vs. **0.80%**). In 2024, night mortality (**0.98%**) is nearly double day mortality (**0.54%**). (Only 2023 showed similar daytime and nighttime rates: **1.21%** vs. **1.16%**.)
+- **Weather and road surface:** Rain and wet roads do not show higher mortality rates than clear/dry conditions in Rome city. Rare low-visibility or low-traction conditions (**Fog** and **Icy** surfaces across 2020–2024) display the highest mortality indices, though they represent a small fraction of total accidents (categories with $\le 30$ accidents for weather or $\le 20$ for surface are filtered out to reduce small-sample noise).
+- **2020 lockdown effect:** During 2020, total accidents dropped sharply (1,518 at night and 6,479 by day), while nighttime mortality peaked at **1.78%**.
 
 ### Q3 · Is Rome more dangerous than the rest of Lazio?
 
-Comparing **Rome City** (`058/091`), the **Rome Province belt** (`058`, excluding municipality `091`), and the four outer provinces (**Viterbo, Rieti, Latina, Frosinone**):
+Comparing **Rome City** (`058/091`), the **Rome Province belt** (`058`, excluding `091`), and the outer Lazio provinces (**Latina, Frosinone, Viterbo, Rieti**):
 
-- **Volume vs. lethality:** Rome City accounts for roughly **two-thirds (~66%)** of all injury accidents in Lazio, but records a **lower mortality index** than the surrounding provinces.
-- **Outer provinces:** Viterbo, Rieti, Latina, and Frosinone have fewer total accidents than Rome City, yet consistently show higher deaths per 100 accidents.
+| Territory / Metric | 2024 | All years (2020–2024) |
+| --- | --- | --- |
+| **Rome City accidents** | **13,924** | **59,280** |
+| **Rome City mortality index** | **0.96%** | **1.12%** |
+| **Rest of Lazio mortality index** | **2.53%** (**+1.57 pp** vs. Rome City) | **2.70%** (**+1.58 pp** vs. Rome City) |
+| **Highest-mortality province** | **Rieti** (~4.4%) | **Rieti** (~4.3%) |
+
+- **Volume vs. lethality:** Rome City concentrates roughly **two-thirds (~66%)** of all road accidents in Lazio (**13,924** in 2024; **59,280** across 2020–2024), but records the **lowest mortality index** in the region (**0.96%** in 2024; **1.12%** overall).
+- **Rest of Lazio:** Peripheral provinces (led by **Rieti**, followed by **Latina**, **Frosinone**, and **Viterbo**) experience far fewer total accidents than Rome City, yet their combined mortality index is more than **2.4× higher** (**2.70%** vs. **1.12%** across 2020–2024), a pattern that holds consistently in every single year from 2020 to 2024.
 
 ## Measurements
 
