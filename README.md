@@ -224,6 +224,17 @@ What we see:
 - Read + clean takes about 8 s here vs about 7 s on 14 Nov: same work, small differences between days on the same laptop.
 - **Trade-off:** our data is loaded once and queried many times, so the indexes are worth it: about 5 s more at startup, and dashboard queries up to 19× faster. With much more data, the usual fix is to load the data first and create the indexes afterwards, which is faster than updating them row by row.
 
+### Dashboard memory (3 Dec)
+
+With the dashboard open (100% of the data, with indexes), while switching area, year and tabs, `docker stats` showed these peaks. Same laptop as above.
+
+| Container | Peak RAM |
+|---|---|
+| app (Streamlit) | ~118 MiB |
+| db (PostgreSQL) | ~154 MiB |
+
+The dashboard uses little memory, and almost the same at rest and while working: the queries run inside PostgreSQL, and the app only keeps the small result tables for the charts (cached for 10 minutes).
+
 ### Query times (with and without indexes) and disk size
 
 Measured on 100% of the data (775,951 rows) in PostgreSQL 16 (GitHub Codespaces). Query times are the mean of 3 runs (`\timing on` in `psql`).
