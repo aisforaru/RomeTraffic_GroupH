@@ -13,8 +13,60 @@ import streamlit as st
 
 import queries as q
 
-st.set_page_config(page_title="Road accidents in Lazio", page_icon="🚦", layout="wide")
+st.set_page_config(
+    page_title="Road Accidents in Lazio · Traffic Safety Monitor",
+    page_icon="🚦",
+    layout="wide",
+)
 
+st.markdown(
+    """
+    <style>
+    /* Subtle asphalt-grey sidebar with amber accent border */
+    [data-testid="stSidebar"] {
+        background-color: #1E242B;
+        border-right: 3px solid #F59E0B;
+    }
+    [data-testid="stSidebar"] * {
+        color: #F3F4F6 !important;
+    }
+    [data-testid="stSidebar"] .stSelectbox div[data-baseweb="select"] * {
+        color: #111827 !important;
+    }
+
+    /* Traffic-sign style KPI metric cards */
+    [data-testid="stMetric"] {
+        background-color: #F8FAFC;
+        border-left: 5px solid #D97706;
+        border-top: 1px solid #E2E8F0;
+        border-right: 1px solid #E2E8F0;
+        border-bottom: 1px solid #E2E8F0;
+        padding: 14px 18px;
+        border-radius: 8px;
+        box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+    }
+
+    /* Highway-style tab underline & active pill */
+    button[data-baseweb="tab"] {
+        font-weight: 600;
+        font-size: 0.95rem;
+    }
+    button[data-baseweb="tab"][aria-selected="true"] {
+        color: #B45309 !important;
+        border-bottom-color: #F59E0B !important;
+    }
+
+    /* Key finding callout box styled like a road hazard sign */
+    div[data-testid="stAlert"] {
+        background-color: #FFFBEB;
+        border: 1px solid #FCD34D;
+        border-left: 6px solid #D97706;
+        color: #1F2937;
+    }
+    </style>
+    """,
+    unsafe_allow_html=True,
+)
 
 # ---------------------------------------------------------------- database
 def connect():
