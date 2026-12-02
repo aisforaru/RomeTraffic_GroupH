@@ -14,7 +14,7 @@ import streamlit as st
 import queries as q
 
 st.set_page_config(
-    page_title="Road Accidents in Lazio · Traffic Safety Monitor",
+    page_title="LAZIO TRAFFIC CONTROL | ISTAT Accident Monitor",
     page_icon="🚦",
     layout="wide",
 )
@@ -22,52 +22,228 @@ st.set_page_config(
 st.markdown(
     """
     <style>
-    /* Subtle asphalt-grey sidebar with amber accent border */
+    /* Concrete / road-bed light background */
+    .stApp {
+        background-color: #EEF0F3;
+    }
+
+    /* Tarmac asphalt sidebar with amber highway stripe */
     [data-testid="stSidebar"] {
-        background-color: #1E242B;
-        border-right: 3px solid #F59E0B;
+        background-color: #16191D;
+        background-image: radial-gradient(rgba(255,255,255,0.04) 1px, transparent 0);
+        background-size: 12px 12px;
+        border-right: 6px solid #F59E0B;
     }
     [data-testid="stSidebar"] * {
-        color: #F3F4F6 !important;
+        color: #F8FAFC !important;
     }
     [data-testid="stSidebar"] .stSelectbox div[data-baseweb="select"] * {
+        color: #0F172A !important;
+    }
+
+    /* Highway overhead gantry banner */
+    .highway-gantry {
+        background: linear-gradient(135deg, #111827 0%, #1F2937 100%);
+        border: 2px solid #374151;
+        border-bottom: 5px dashed #FACC15;
+        border-radius: 12px;
+        padding: 16px 24px;
+        margin-bottom: 18px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        box-shadow: 0 6px 16px rgba(15, 23, 42, 0.18);
+    }
+    .gantry-left {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+    }
+    .gantry-route-badges {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 4px;
+    }
+    .route-badge-green {
+        background-color: #15803D;
+        color: #FFFFFF;
+        font-weight: 800;
+        font-size: 0.72rem;
+        padding: 2px 9px;
+        border-radius: 4px;
+        border: 1px solid #86EFAC;
+        letter-spacing: 0.05em;
+    }
+    .route-badge-amber {
+        background-color: #B45309;
+        color: #FFFFFF;
+        font-weight: 800;
+        font-size: 0.72rem;
+        padding: 2px 9px;
+        border-radius: 4px;
+        border: 1px solid #FDE68A;
+        letter-spacing: 0.05em;
+    }
+    .route-badge-red {
+        background-color: #B91C1C;
+        color: #FFFFFF;
+        font-weight: 800;
+        font-size: 0.72rem;
+        padding: 2px 9px;
+        border-radius: 4px;
+        border: 1px solid #FCA5A5;
+        letter-spacing: 0.05em;
+    }
+    .gantry-title {
+        color: #FFFFFF;
+        font-size: 1.65rem;
+        font-weight: 800;
+        margin: 0;
+        letter-spacing: -0.01em;
+    }
+    .gantry-sub {
+        color: #E2E8F0;
+        font-size: 0.88rem;
+        margin: 0;
+    }
+
+    /* Realistic 3-bulb Traffic Signal Housing */
+    .traffic-light-box {
+        background: #090B0E;
+        border: 2px solid #4B5563;
+        border-radius: 26px;
+        padding: 9px 15px;
+        display: flex;
+        gap: 11px;
+        align-items: center;
+        box-shadow: inset 0 2px 6px rgba(0,0,0,0.85);
+    }
+    .bulb {
+        width: 17px;
+        height: 17px;
+        border-radius: 50%;
+    }
+    .bulb-red { background: #EF4444; box-shadow: 0 0 11px #EF4444; }
+    .bulb-amber { background: #F59E0B; box-shadow: 0 0 11px #F59E0B; }
+    .bulb-green { background: #22C55E; box-shadow: 0 0 11px #22C55E; }
+
+    /* Hide duplicate default H1; style subheaders */
+    h1 { display: none; }
+    h2, h3 {
         color: #111827 !important;
+        border-left: 5px solid #16A34A;
+        padding-left: 10px;
     }
 
-    /* Traffic-sign style KPI metric cards */
+    /* Traffic-Signal KPI metric cards (Green -> Amber -> Red) */
     [data-testid="stMetric"] {
-        background-color: #F8FAFC;
-        border-left: 5px solid #D97706;
-        border-top: 1px solid #E2E8F0;
-        border-right: 1px solid #E2E8F0;
-        border-bottom: 1px solid #E2E8F0;
+        background-color: #FFFFFF;
+        border: 2px solid #1E293B;
+        border-top: 6px solid #16A34A;
         padding: 14px 18px;
-        border-radius: 8px;
-        box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+        border-radius: 10px;
+        box-shadow: 0 3px 8px rgba(15, 23, 42, 0.08);
+    }
+    [data-testid="column"]:nth-of-type(2) [data-testid="stMetric"] {
+        border-top-color: #F59E0B;
+    }
+    [data-testid="column"]:nth-of-type(3) [data-testid="stMetric"] {
+        border-top-color: #DC2626;
+    }
+    [data-testid="stMetricLabel"] {
+        text-transform: uppercase;
+        font-size: 0.76rem !important;
+        font-weight: 800 !important;
+        letter-spacing: 0.05em;
+        color: #334155 !important;
+    }
+    [data-testid="stMetricValue"] {
+        color: #0F172A !important;
+        font-weight: 900 !important;
     }
 
-    /* Highway-style tab underline & active pill */
+    /* High-contrast Road-Lane Tabs (White bold text on active dark tab) */
     button[data-baseweb="tab"] {
-        font-weight: 600;
-        font-size: 0.95rem;
+        background-color: #E2E8F0 !important;
+        border: 1px solid #94A3B8 !important;
+        border-bottom: none !important;
+        border-radius: 8px 8px 0 0 !important;
+        padding: 10px 22px !important;
+        margin-right: 6px !important;
+    }
+    button[data-baseweb="tab"] p,
+    button[data-baseweb="tab"] div,
+    button[data-baseweb="tab"] span {
+        color: #1E293B !important;
+        font-weight: 800 !important;
+        font-size: 0.95rem !important;
     }
     button[data-baseweb="tab"][aria-selected="true"] {
-        color: #B45309 !important;
-        border-bottom-color: #F59E0B !important;
+        background-color: #111827 !important;
+        border-top: 4px solid #FACC15 !important;
+    }
+    button[data-baseweb="tab"][aria-selected="true"] p,
+    button[data-baseweb="tab"][aria-selected="true"] div,
+    button[data-baseweb="tab"][aria-selected="true"] span {
+        color: #FFFFFF !important;
+        font-weight: 900 !important;
+    }
+    button[data-baseweb="tab"]:nth-of-type(1)[aria-selected="true"] {
+        border-top-color: #22C55E !important;
+    }
+    button[data-baseweb="tab"]:nth-of-type(2)[aria-selected="true"] {
+        border-top-color: #F59E0B !important;
+    }
+    button[data-baseweb="tab"]:nth-of-type(3)[aria-selected="true"] {
+        border-top-color: #EF4444 !important;
     }
 
-    /* Key finding callout box styled like a road hazard sign */
+    /* Hazard-stripe Key Finding callout */
     div[data-testid="stAlert"] {
         background-color: #FFFBEB;
-        border: 1px solid #FCD34D;
-        border-left: 6px solid #D97706;
-        color: #1F2937;
+        border: 2px solid #D97706;
+        border-left: 12px solid #16191D;
+        border-image: repeating-linear-gradient(
+            -45deg,
+            #F59E0B,
+            #F59E0B 8px,
+            #16191D 8px,
+            #16191D 16px
+        ) 12;
+        border-radius: 6px;
+        color: #111827;
+        font-weight: 600;
+    }
+
+    /* Dashed road divider */
+    hr {
+        border: none;
+        border-top: 3px dashed #94A3B8;
+        margin: 1.5rem 0;
     }
     </style>
+
+    <div class="highway-gantry">
+        <div class="gantry-left">
+            <div class="gantry-route-badges">
+                <span class="route-badge-green">A90 | GRA</span>
+                <span class="route-badge-green">A1 | A24</span>
+                <span class="route-badge-amber">LAZIO NETWORK</span>
+                <span class="route-badge-red">ISTAT 2020-2024</span>
+            </div>
+            <div class="gantry-title">LAZIO ROAD SAFETY &amp; TRAFFIC MONITOR</div>
+            <div class="gantry-sub">Official ISTAT Injury &amp; Mortality Analytics | Rome City, Province &amp; Regional Network</div>
+        </div>
+        <div class="traffic-light-box" title="Traffic Safety Monitor Active">
+            <div class="bulb bulb-red"></div>
+            <div class="bulb bulb-amber"></div>
+            <div class="bulb bulb-green"></div>
+        </div>
+    </div>
     """,
     unsafe_allow_html=True,
 )
-
 # ---------------------------------------------------------------- database
 def connect():
     """Inside Docker the host is the service name 'db', not localhost."""
@@ -162,7 +338,7 @@ with tab1:
     with left:
         st.markdown("**By hour of day**")
         st.altair_chart(
-            alt.Chart(by_hour).mark_bar().encode(
+            alt.Chart(by_hour).mark_bar(color="#D97706").encode(
                 x=alt.X("hour:O", title="Hour", axis=alt.Axis(labelAngle=0)),
                 y=alt.Y("accidents:Q", title="Accidents"),
                 tooltip=["hour", "accidents"],
@@ -172,7 +348,7 @@ with tab1:
     with right:
         st.markdown("**By day of week**")
         st.altair_chart(
-            alt.Chart(by_day).mark_bar().encode(
+            alt.Chart(by_day).mark_bar(color="#D97706").encode(
                 x=alt.X("day:N", sort=day_order, title=None, axis=alt.Axis(labelAngle=0)),
                 y=alt.Y("accidents:Q", title="Accidents"),
                 tooltip=["day", "accidents"],
@@ -185,7 +361,7 @@ with tab1:
         alt.Chart(grid).mark_rect().encode(
             x=alt.X("hour:O", title="Hour", axis=alt.Axis(labelAngle=0)),
             y=alt.Y("day:N", sort=day_order, title=None),
-            color=alt.Color("accidents:Q", title="Accidents", scale=alt.Scale(scheme="blues")),
+            color=alt.Color("accidents:Q", title="Accidents", scale=alt.Scale(scheme="redyellowgreen", reverse=True)),
             tooltip=["day", "hour", "accidents"],
         ).properties(height=260),
         use_container_width=True,
@@ -214,7 +390,7 @@ with tab2:
     with col_w:
         st.markdown("**Mortality index by weather condition**")
         st.altair_chart(
-            alt.Chart(weather_df).mark_bar(color="#d95f02").encode(
+            alt.Chart(weather_df).mark_bar(color="#D97706").encode(
                 x=alt.X("mortality_index:Q", title="Mortality Index (%)"),
                 y=alt.Y("weather:N", sort="-x", title=None),
                 tooltip=["weather", "accidents", "mortality_index", "injury_index"]
@@ -225,7 +401,7 @@ with tab2:
     with col_s:
         st.markdown("**Mortality index by road surface**")
         st.altair_chart(
-            alt.Chart(surface_df).mark_bar(color="#7570b3").encode(
+            alt.Chart(surface_df).mark_bar(color="#B45309").encode(
                 x=alt.X("mortality_index:Q", title="Mortality Index (%)"),
                 y=alt.Y("road_surface:N", sort="-x", title=None),
                 tooltip=["road_surface", "accidents", "mortality_index", "injury_index"]
@@ -243,7 +419,7 @@ with tab2:
         )
     with c2:
         st.altair_chart(
-            alt.Chart(lighting_df).mark_bar().encode(
+            alt.Chart(lighting_df).mark_bar(color="#D97706").encode(
                 x=alt.X("lighting:N", title=None, axis=alt.Axis(labelAngle=0)),
                 y=alt.Y("mortality_index:Q", title="Mortality Index (%)"),
                 color=alt.Color("lighting:N", legend=None),
@@ -271,7 +447,7 @@ with tab3:
     with col_vol:
         st.markdown("**Total accident volume by area**")
         st.altair_chart(
-            alt.Chart(geo_df).mark_bar().encode(
+            alt.Chart(geo_df).mark_bar(color="#D97706").encode(
                 x=alt.X("area:N", sort="-y", title=None, axis=alt.Axis(labelAngle=-25)),
                 y=alt.Y("accidents:Q", title="Accidents"),
                 tooltip=["area", "accidents", "deaths", "injured"]
@@ -282,7 +458,7 @@ with tab3:
     with col_rate:
         st.markdown("**Mortality index (% deaths per 100 accidents)**")
         st.altair_chart(
-            alt.Chart(geo_df).mark_bar(color="#e7298a").encode(
+            alt.Chart(geo_df).mark_bar(color="#DC2626").encode(
                 x=alt.X("area:N", sort="-y", title=None, axis=alt.Axis(labelAngle=-25)),
                 y=alt.Y("mortality_index:Q", title="Mortality Index (%)"),
                 tooltip=["area", "mortality_index", "injury_index"]
