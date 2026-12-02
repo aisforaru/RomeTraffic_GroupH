@@ -357,28 +357,28 @@ with tab1:
         )
 
         st.markdown("**Hour × day: when exactly?**")
-            st.altair_chart(
-                alt.Chart(grid).mark_rect().encode(
-                    x=alt.X("hour:O", title="Hour", axis=alt.Axis(labelAngle=0)),
-                    y=alt.Y("day:N", sort=day_order, title=None),
-                    color=alt.Color(
-                        "accidents:Q",
-                        title="Accidents",
-                        scale=alt.Scale(range=["#15803D", "#FACC15", "#DC2626"]),
-                    ),
-                    tooltip=["day", "hour", "accidents"],
-                ).properties(height=260),
-                use_container_width=True,
-            )
-        
-            with st.expander("By quarter of the year"):
-                by_qtr["quarter"] = "Q" + by_qtr["quarter"].astype(str)
-                st.bar_chart(by_qtr, x="quarter", y="accidents")
-        
-            st.caption(
-                f"Hours are rounded by ISTAT (0–23). {int(tot['unknown_hour']):,} accidents with unknown hour "
-                "are left out of the hour charts. ISTAT gives the weekday and quarter but not the exact date."
-            )
+        st.altair_chart(
+            alt.Chart(grid).mark_rect().encode(
+                x=alt.X("hour:O", title="Hour", axis=alt.Axis(labelAngle=0)),
+                y=alt.Y("day:N", sort=day_order, title=None),
+                color=alt.Color(
+                    "accidents:Q",
+                    title="Accidents",
+                    scale=alt.Scale(range=["#15803D", "#FACC15", "#DC2626"]),
+                ),
+                tooltip=["day", "hour", "accidents"],
+            ).properties(height=260),
+            use_container_width=True,
+        )
+    
+        with st.expander("By quarter of the year"):
+            by_qtr["quarter"] = "Q" + by_qtr["quarter"].astype(str)
+            st.bar_chart(by_qtr, x="quarter", y="accidents")
+    
+        st.caption(
+            f"Hours are rounded by ISTAT (0–23). {int(tot['unknown_hour']):,} accidents with unknown hour "
+            "are left out of the hour charts. ISTAT gives the weekday and quarter but not the exact date."
+        )
 # ---------------------------------------------------------------- Q2
 with tab2:
     st.subheader("Are accidents more serious in the rain, at night, or on certain road types?")
