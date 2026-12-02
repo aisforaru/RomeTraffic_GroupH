@@ -40,10 +40,38 @@ The first run takes about 2 minutes (building the images and downloading the dat
 If port 5432 or 8501 is already used on your laptop (for example by a local PostgreSQL), stop that program or change the left number in `ports:` in `docker-compose.yml`.
 
 ## Data
-ISTAT – Incidenti stradali con lesioni a persone, public-use microdata file (mIcro.STAT), year 2024.
-One row per accident with injuries in Italy (~173,000 rows, ~87 MB). We keep only Lazio
-(provinces 056–060, ~20,000 accidents) and Rome (province 058, municipality 091).
-Source: https://www.istat.it/microdati/incidenti-stradali-con-lesioni-a-persone/
+**Source:** ISTAT – *Incidenti stradali con lesioni a persone*, public-use microdata files (mIcro.STAT), years **2020–2024**.
+https://www.istat.it/microdati/incidenti-stradali-con-lesioni-a-persone/
+
+- One row per road accident with injuries in **all of Italy**: **775,951 accidents** over 5 years.
+- One zip per year, **~38 MB in total**. They are free to download without logging in, so the loader fetches them by itself (`loader/load_data.py`) and keeps them in `./data/raw`. The data is not in the repository (`data/` is in `.gitignore`).
+- We load the whole of Italy into the database. Lazio (provinces 056–060) and Rome city (province 058, municipality 091) are selected later, in the SQL queries. This keeps the loader simple and leaves room for other regions.
+
+**Cleaning done by the loader:**
+1. Read the tab-separated `.txt` inside each zip (`latin-1`), with all values as text first.
+2. Keep the **16 columns** we agreed on and give them English names (`ora` → `hour`, `condizioni_meteorologiche` → `weather`, `morti_entro_30_giorni` → `deaths_30d`, …).
+3. Fix the types: province and municipality codes stay text with their leading zeros (`58` → `058`); all other codes and counts become integers; the year is stored as `2024`, not `24`.
+4. Hour code `25` means "unknown" in ISTAT, so it becomes `NULL`.
+5. Add `accident_id = year × 1,000,000 + row number`, unique across the years.
+
+**Data sizes for the measurements:** `--fraction 0.25 / 0.5 / 1.0` takes a sample stratified by year (each year keeps the same share) and nested (the 25% sample is inside the 50% one), with a fixed seed, so every run loads the same rows. `--dev` loads 25% of Rome city only, for quick tests.
+
+## Architecture
+
+![Architecture](docs/architecture.png)
+
+`docker compose up` starts three containers on one Docker network. They reach each other by service name (`db`), not `localhost`.
+
+| Container | What it does | Talks to |
+|---|---|---|
+| **loader** (Python, `loader/`) | Downloads the ISTAT zips, cleans the data, takes the sample, sends all rows to PostgreSQL with one `COPY`, then exits | ISTAT website (HTTPS), `db` |
+| **db** (PostgreSQL 16) | Stores the `accidents` table, 3 lookup tables and the indexes; creates the tables from `SQL/sql/` on the first start | — |
+| **app** (Streamlit, `app/`) | Runs the SQL queries for Q1–Q3 and shows the charts | `db`, browser on `localhost:8501` |
+
+- **Start order:** `db` → `loader` (after the `pg_isready` healthcheck passes) → `app` (after the loader exits with code 0). So the dashboard never opens on an empty database.
+- **Data passes through the database:** the loader writes rows and the app reads them. No files are shared between containers.
+- **Storage:** the database lives in the named volume `dbdata`, so it survives `docker compose down`. The downloaded zips stay in `./data/raw` on the laptop, so later runs do not download them again.
+- **Why `COPY`:** it sends all 775,951 rows in one stream instead of one `INSERT` per row. That is why loading 100% of the data into the database takes about 2 s (see Measurements).
 
 ## Database
 PostgreSQL 16 (`SQL/sql/schema.sql`, `SQL/sql/lookups.sql`). Every accident has the same fixed columns, and most values are numeric codes, so we use a star-like schema with one central fact table plus three small lookup tables linked via SQL joins:
@@ -178,5 +206,6 @@ What we see:
 
 
 ## Who did what
+- **Aruzhan Rakhmzhan:** Repository setup, data loader (`loader/`: download of the ISTAT files, cleaning, stratified 25/50/100% sampling, loading with `COPY`), README Data and Architecture sections, architecture diagram (`docs/architecture.png`), slides coordination.
 - **Sofia De Santis:** Database schema (`schema.sql`), lookup tables (`lookups.sql`), query indexing, and query latency & disk-size benchmarks.
 
