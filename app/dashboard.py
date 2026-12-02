@@ -356,24 +356,19 @@ with tab1:
             use_container_width=True,
         )
 
-    st.markdown("**Hour × day: when exactly?**")
+st.markdown("**Hour × day: when exactly?**")
     st.altair_chart(
         alt.Chart(grid).mark_rect().encode(
             x=alt.X("hour:O", title="Hour", axis=alt.Axis(labelAngle=0)),
             y=alt.Y("day:N", sort=day_order, title=None),
-            color=alt.Color("accidents:Q", title="Accidents", scale=alt.Scale(scheme="redyellowgreen", reverse=True)),
+            color=alt.Color(
+                "accidents:Q",
+                title="Accidents",
+                scale=alt.Scale(range=["#15803D", "#FACC15", "#DC2626"]),
+            ),
             tooltip=["day", "hour", "accidents"],
         ).properties(height=260),
         use_container_width=True,
-    )
-
-    with st.expander("By quarter of the year"):
-        by_qtr["quarter"] = "Q" + by_qtr["quarter"].astype(str)
-        st.bar_chart(by_qtr, x="quarter", y="accidents")
-
-    st.caption(
-        f"Hours are rounded by ISTAT (0–23). {int(tot['unknown_hour']):,} accidents with unknown hour "
-        "are left out of the hour charts. ISTAT gives the weekday and quarter but not the exact date."
     )
 
 # ---------------------------------------------------------------- Q2
@@ -419,15 +414,21 @@ with tab2:
         )
     with c2:
         st.altair_chart(
-            alt.Chart(lighting_df).mark_bar(color="#D97706").encode(
+            alt.Chart(lighting_df).mark_bar().encode(
                 x=alt.X("lighting:N", title=None, axis=alt.Axis(labelAngle=0)),
                 y=alt.Y("mortality_index:Q", title="Mortality Index (%)"),
-                color=alt.Color("lighting:N", legend=None),
-                tooltip=["lighting", "accidents", "mortality_index", "injury_index"]
+                color=alt.Color(
+                    "lighting:N",
+                    legend=None,
+                    scale=alt.Scale(
+                        domain=["Day (06:00–19:59)", "Night (20:00–05:59)"],
+                        range=["#15803D", "#DC2626"],
+                    ),
+                ),
+                tooltip=["lighting", "accidents", "mortality_index", "injury_index"],
             ).properties(height=220),
             use_container_width=True,
         )
-
 # ---------------------------------------------------------------- Q3
 with tab3:
     st.subheader("Is Rome more dangerous than the rest of Lazio?")
