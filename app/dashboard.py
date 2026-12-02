@@ -370,7 +370,6 @@ st.markdown("**Hour × day: when exactly?**")
         ).properties(height=260),
         use_container_width=True,
     )
-
 # ---------------------------------------------------------------- Q2
 with tab2:
     st.subheader("Are accidents more serious in the rain, at night, or on certain road types?")
