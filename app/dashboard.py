@@ -151,7 +151,6 @@ st.markdown(
     [data-testid="stColumn"]:nth-of-type(3) [data-testid="stMetric"] {
         border-top-color: #DC2626;
     }
-    }
     [data-testid="stMetricLabel"] {
         text-transform: uppercase;
         font-size: 0.76rem !important;
