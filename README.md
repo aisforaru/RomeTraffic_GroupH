@@ -126,6 +126,20 @@ recorded hour, so they are left out of the hour charts. The data gives the
 weekday and the quarter, but not the exact date, so holidays or specific days
 cannot be analysed.
 
+### Q2 · Are accidents more serious in the rain, at night, or on certain road types?
+
+Using official ISTAT severity indices across Lazio (`Mortality Index = deaths / accidents × 100`, `Injury Index = injured / accidents × 100`):
+
+- **Lighting (Night vs. Day):** Nighttime accidents (`20:00–05:59`) have a substantially higher mortality index than daytime accidents (`06:00–19:59`), even though total accident volume is lower at night.
+- **Road surface & weather:** Low-frequency adverse conditions (such as fog, wet, or slippery surfaces) exhibit distinct severity profiles compared to clear/dry conditions, though clear weather accounts for the vast majority of total accidents.
+
+### Q3 · Is Rome more dangerous than the rest of Lazio?
+
+Comparing **Rome City** (`058/091`), the **Rome Province belt** (`058`, excluding municipality `091`), and the four outer provinces (**Viterbo, Rieti, Latina, Frosinone**):
+
+- **Volume vs. lethality:** Rome City accounts for roughly **two-thirds (~66%)** of all injury accidents in Lazio, but records a **lower mortality index** than the surrounding provinces.
+- **Outer provinces:** Viterbo, Rieti, Latina, and Frosinone have fewer total accidents than Rome City, yet consistently show higher deaths per 100 accidents.
+
 ## Measurements
 
 Load time, query time (with and without indexes), peak memory (docker stats)
