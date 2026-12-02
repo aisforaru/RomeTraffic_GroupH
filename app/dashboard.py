@@ -239,9 +239,9 @@ with tab3:
         )
 
     st.info(
-        "💡 **Key Finding:** Rome City concentrates the bulk of accidents (~66% of Lazio) due to traffic density, "
-        "but peripheral provinces (Frosinone, Latina, Viterbo, Rieti) have significantly higher mortality indices "
-        "due to higher vehicular speeds on extra-urban and provincial roads."
+        "💡 **Key Finding:** Rome City concentrates the bulk of accidents (~66% of Lazio), "
+        "whereas peripheral provinces (Frosinone, Latina, Viterbo, Rieti) show higher mortality indices "
+        "(deaths per 100 accidents) across the observed period."
     )
 
 # ---------------------------------------------------------------- timings (for the measurements)
