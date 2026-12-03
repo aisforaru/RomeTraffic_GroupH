@@ -148,8 +148,10 @@ st.markdown(
     [data-testid="stColumn"]:nth-of-type(2) [data-testid="stMetric"] {
         border-top-color: #F59E0B;
     }
-    [data-testid="stColumn"]:nth-of-type(3) [data-testid="stMetric"] {
+    [data-testid="stColumn"]:nth-of-type(3) [data-testid="stMetric"],
+    [data-testid="stColumn"]:nth-of-type(4) [data-testid="stMetric"] {
         border-top-color: #DC2626;
+    }
     }
     [data-testid="stMetricLabel"] {
         text-transform: uppercase;
