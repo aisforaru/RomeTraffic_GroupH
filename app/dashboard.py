@@ -148,8 +148,10 @@ st.markdown(
     [data-testid="stColumn"]:nth-of-type(2) [data-testid="stMetric"] {
         border-top-color: #F59E0B;
     }
-    [data-testid="stColumn"]:nth-of-type(3) [data-testid="stMetric"] {
+    [data-testid="stColumn"]:nth-of-type(3) [data-testid="stMetric"],
+    [data-testid="stColumn"]:nth-of-type(4) [data-testid="stMetric"] {
         border-top-color: #DC2626;
+    }
     }
     [data-testid="stMetricLabel"] {
         text-transform: uppercase;
@@ -446,11 +448,13 @@ with tab3:
     rome_city = geo_df[geo_df["area"] == "Rome (City)"].iloc[0]
     rest_lazio = geo_df[geo_df["area"] != "Rome (City)"]
     rest_mortality = (rest_lazio["deaths"].sum() / rest_lazio["accidents"].sum()) * 100
+    rest_accidents = int(rest_lazio["accidents"].sum())
 
-    m1, m2, m3 = st.columns(3)
+    m1, m2, m3, m4 = st.columns(4)
     m1.metric("Rome City accidents", f"{int(rome_city['accidents']):,}")
-    m2.metric("Rome City mortality index", f"{rome_city['mortality_index']:.2f}%")
-    m3.metric(
+    m2.metric("Rest of Lazio accidents", f"{rest_accidents:,}")
+    m3.metric("Rome City mortality index", f"{rome_city['mortality_index']:.2f}%")
+    m4.metric(
         "Rest of Lazio mortality index",
         f"{rest_mortality:.2f}%",
         f"{rest_mortality - float(rome_city['mortality_index']):+.2f}%",
